@@ -23,9 +23,9 @@ Implementação em C++ (sem uso de bibliotecas prontas de expressões regulares)
 │   ├── Automata.cpp         # Construção do AFN, Construção de Subconjuntos e Minimização
 │   ├── MooreTransducer.cpp  # Simulação do AFD com Maximal Munch e saída de Moore
 │   └── main.cpp             # Interface de linha de comando (CLI) e comparação experimental
-└── examples/
-    ├── exemplo_valido.cpp     # Código-fonte C++ lexicamente válido para teste
-    └── exemplo_com_erros.cpp  # Código-fonte C++ com erros léxicos para teste de rejeição
+└── tests/
+    ├── teste_valido.cpp       # Código-fonte C++ lexicamente válido para teste
+    └── teste_com_erros.cpp    # Código-fonte C++ com erros léxicos para teste de rejeição
 ```
 
 ## Como Compilar e Executar
@@ -49,3 +49,4 @@ Para executar:
 * Fernando Costa Okada Ferreira
 * Leonardo Vitor Alves Fonseca
 * Murilo Folkowski
+

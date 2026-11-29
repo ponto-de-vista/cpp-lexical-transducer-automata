@@ -57,7 +57,7 @@ int main() {
                 runComparison(rawDfa, minDfa, code);
             }
         } else if (opt == "2") {
-            std::cout << "Caminho do arquivo (ex: examples/exemplo_valido.cpp): ";
+            std::cout << "Caminho do arquivo (ex: tests/teste_valido.cpp): ";
             std::string path;
             if (std::getline(std::cin, path)) {
                 std::ifstream ifs(path);
