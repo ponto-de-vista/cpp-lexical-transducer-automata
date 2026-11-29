@@ -1,0 +1,16 @@
+# Ignorar documentos academicos e livros em PDF/DOCX
+*.pdf
+*.docx
+~$*.docx
+
+# Ignorar binarios compilados e objetos
+*.exe
+*.o
+*.obj
+*.out
+
+# Arquivos temporarios de IDE/SO
+.vscode/
+.vs/
+.DS_Store
+Thumbs.db
