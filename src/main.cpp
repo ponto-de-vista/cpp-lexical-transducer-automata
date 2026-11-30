@@ -6,21 +6,43 @@
 #include <iostream>
 #include <sstream>
 #include <string>
+#include <chrono>
 
 static void runComparison(const DFA& rawDfa, const DFA& minDfa, const std::string& code) {
     MooreTransducer rawTransducer(rawDfa);
     MooreTransducer minTransducer(minDfa);
 
+    // Aquecimento (warm-up) para evitar viés de cache fria na primeira medição
     ScanResult rawRes = rawTransducer.scan(code);
     ScanResult minRes = minTransducer.scan(code);
 
-    std::cout << "\n--- Comparacao: AFD Nao Minimizado vs. AFD Minimizado ---\n";
+    constexpr int RUNS = 1000;
+
+    auto t1 = std::chrono::steady_clock::now();
+    for (int i = 0; i < RUNS; ++i) {
+        rawRes = rawTransducer.scan(code);
+    }
+    auto t2 = std::chrono::steady_clock::now();
+    double rawAvgUs = std::chrono::duration<double, std::micro>(t2 - t1).count() / RUNS;
+
+    auto t3 = std::chrono::steady_clock::now();
+    for (int i = 0; i < RUNS; ++i) {
+        minRes = minTransducer.scan(code);
+    }
+    auto t4 = std::chrono::steady_clock::now();
+    double minAvgUs = std::chrono::duration<double, std::micro>(t4 - t3).count() / RUNS;
+
+    // Atualiza o tempo no resultado para o printScanResult exibir o mesmo valor médio
+    rawRes.executionTimeMicroseconds = rawAvgUs;
+    minRes.executionTimeMicroseconds = minAvgUs;
+
+    std::cout << "\n--- Comparacao: AFD Nao Minimizado vs. AFD Minimizado (media de " << RUNS << " execucoes) ---\n";
     std::cout << "AFD Nao Minimizado: " << rawDfa.states.size() << " estados, "
-              << rawDfa.countTransitions() << " transicoes | Tempo: "
-              << std::fixed << std::setprecision(2) << rawRes.executionTimeMicroseconds << " us\n";
+              << rawDfa.countTransitions() << " transicoes | Tempo medio: "
+              << std::fixed << std::setprecision(2) << rawAvgUs << " us\n";
     std::cout << "AFD Minimizado:     " << minDfa.states.size() << " estados, "
-              << minDfa.countTransitions() << " transicoes | Tempo: "
-              << std::fixed << std::setprecision(2) << minRes.executionTimeMicroseconds << " us\n\n";
+              << minDfa.countTransitions() << " transicoes | Tempo medio: "
+              << std::fixed << std::setprecision(2) << minAvgUs << " us\n\n";
 
     minTransducer.printScanResult("Resultado da Analise (AFD Minimizado)", minRes, true);
 }
